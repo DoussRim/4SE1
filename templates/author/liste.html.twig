@@ -1,0 +1,25 @@
+{%extends 'FO.html.twig'%}
+{%block section%}
+<table border=1>
+    <tr>
+        <th>Id</th><th>Picture</th>
+        <th>username</th><th>email</th>
+        <th>Number of Book</th><th>Details</th>
+    </tr>
+    {% set total_books=0%}
+{% for a in auth%}
+ {% set total_books= total_books+ a.nb_books %}
+    <tr>
+        <td>{{a.id}}</td>
+        <td><img src="{{asset(a.picture)}}" width="50" height="50"></td>
+        <td>{{a.username |upper}}</td>
+        <td>{{a.email}}</td>
+        <td>{{a.nb_books}}</td>
+        <td><a href="{{path('Det',{'id':a.id})}}">Details</td>
+    </tr>
+   
+{% endfor%}
+ <h1> Le nombre total des livres de tous les auteurs: {{total_books}}</h1>
+ <h2>Le nbe total des authors= {{auth|length}} </h2>
+</table>
+{%endblock%}
