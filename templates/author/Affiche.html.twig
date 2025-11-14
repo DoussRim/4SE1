@@ -1,0 +1,29 @@
+{%extends 'FO.html.twig'%}
+{%block section%}
+<center>
+<table border=1>
+    <tr>
+        <th>Id</th>
+        <th>username</th><th>email</th>
+        <th>Détails</th>
+        <th>Delete</th>
+        <th>Update</th>
+    </tr>
+    {% for a in auth%}
+    <tr>
+        <td>{{a.id}}</td>
+        <td>{{a.userame}}</td>
+        <td>{{a.email}}</td>
+        <td><a href="{{path('Det',{ii:a.id})}}">Details</a></td>
+        <td><a href="{{path('Del',{ii:a.id})}}">Delete</a></td>
+        <td>
+            <form action="{{path('Up',{ii:a.id})}}" method="">
+           
+            <input type="submit" value="Update">
+            </form>
+            </td>
+    </tr>
+    {% endfor%}
+</table>
+</center>
+{%endblock%}
