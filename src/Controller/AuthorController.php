@@ -124,4 +124,10 @@ final class AuthorController extends AbstractController
         }
         return $this->render('author/Ajout.html.twig',['ff'=>$form]);
     }
+    #[Route('/Author/Ordred')]
+    function AfficheByEmail(AuthorRepository $repo){
+        $authors=$repo->OrderByEmail();
+         return $this->render('author/Affiche.html.twig',
+         ['auth'=>$authors]);
+    }
 }

@@ -40,4 +40,10 @@ class AuthorRepository extends ServiceEntityRepository
 //            ->getOneOrNullResult()
 //        ;
 //    }
+function OrderByEmail(){
+    $req=$this->createQueryBuilder('a')
+    ->orderBy('a.email')
+    ->getQuery()->getResult();
+    return $req;
+}
 }
